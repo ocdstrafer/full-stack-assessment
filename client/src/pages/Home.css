@@ -1,0 +1,350 @@
+.home-page {
+    padding-top: 80px;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(26, 115, 232, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(0, 191, 165, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(229, 36, 59, 0.06) 0%, transparent 40%);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, var(--primary-light), var(--accent), #FCC30B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 480px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+/* SDG Wheel */
+.sdg-wheel {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto;
+    animation: rotateWheel 40s linear infinite;
+}
+
+.wheel-segment {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    margin: -20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: 0 0;
+    animation: fadeInUp 0.5s ease-out var(--delay) both;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.wheel-segment::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+}
+
+/* Position segments in a circle */
+.wheel-segment:nth-child(1) {
+    top: 5%;
+    left: 50%;
+}
+
+.wheel-segment:nth-child(2) {
+    top: 8%;
+    left: 68%;
+}
+
+.wheel-segment:nth-child(3) {
+    top: 18%;
+    left: 82%;
+}
+
+.wheel-segment:nth-child(4) {
+    top: 33%;
+    left: 90%;
+}
+
+.wheel-segment:nth-child(5) {
+    top: 50%;
+    left: 92%;
+}
+
+.wheel-segment:nth-child(6) {
+    top: 67%;
+    left: 86%;
+}
+
+.wheel-segment:nth-child(7) {
+    top: 80%;
+    left: 74%;
+}
+
+.wheel-segment:nth-child(8) {
+    top: 88%;
+    left: 58%;
+}
+
+.wheel-segment:nth-child(9) {
+    top: 90%;
+    left: 40%;
+}
+
+.wheel-segment:nth-child(10) {
+    top: 84%;
+    left: 24%;
+}
+
+.wheel-segment:nth-child(11) {
+    top: 73%;
+    left: 12%;
+}
+
+.wheel-segment:nth-child(12) {
+    top: 58%;
+    left: 5%;
+}
+
+.wheel-segment:nth-child(13) {
+    top: 42%;
+    left: 3%;
+}
+
+.wheel-segment:nth-child(14) {
+    top: 28%;
+    left: 8%;
+}
+
+.wheel-segment:nth-child(15) {
+    top: 16%;
+    left: 18%;
+}
+
+.wheel-segment:nth-child(16) {
+    top: 8%;
+    left: 32%;
+}
+
+.wheel-segment:nth-child(17) {
+    top: 5%;
+    left: 46%;
+}
+
+.wheel-number {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff;
+    z-index: 1;
+}
+
+@keyframes rotateWheel {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Stats */
+.stats-section {
+    margin-top: -40px;
+    position: relative;
+    z-index: 2;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--primary-light);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* SDG Preview */
+.sdg-preview {
+    margin-top: 80px;
+}
+
+.sdg-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.sdg-mini-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 10px;
+    border-radius: var(--radius-sm);
+    color: #fff !important;
+    text-align: center;
+    transition: var(--transition);
+    min-height: 90px;
+}
+
+.sdg-mini-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.sdg-mini-number {
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.sdg-mini-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 6px;
+    line-height: 1.2;
+}
+
+/* Featured Events */
+.featured-events {
+    margin-top: 80px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+/* CTA Section */
+.cta-section {
+    margin-top: 80px;
+}
+
+.cta-card {
+    text-align: center;
+    padding: 60px 40px !important;
+    background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(0, 191, 165, 0.1)) !important;
+}
+
+.cta-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.cta-card p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 968px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-text p {
+        max-width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .sdg-wheel {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sdg-mini-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+}
