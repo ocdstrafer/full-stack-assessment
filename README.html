@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UN SDG Events Management App — README</title>
+  <meta name="description" content="A modern MERN-stack web application for managing events related to the United Nations Sustainable Development Goals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Variables ─────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0c0f1a;
+      --surface:   #141829;
+      --surface-2: #1c2038;
+      --border:    rgba(255,255,255,.06);
+      --text:      #e2e4ed;
+      --text-dim:  #8b8fa7;
+      --accent:    #4c9f38;            /* SDG green */
+      --accent2:   #e5243b;            /* SDG red */
+      --accent3:   #dda63a;            /* SDG gold */
+      --gradient:  linear-gradient(135deg, #4c9f38, #26bde2, #dda63a, #e5243b);
+      --radius:    12px;
+      --font:      'Inter', system-ui, sans-serif;
+      --mono:      'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Animated SDG ribbon at the top ────────────────── */
+    .ribbon {
+      height: 4px;
+      background: var(--gradient);
+      background-size: 300% 300%;
+      animation: shimmer 6s ease infinite;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ─── Container ─────────────────────────────────────── */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 2rem 2.5rem;
+      margin-bottom: 3rem;
+      background: radial-gradient(ellipse at 30% 0%, rgba(76,159,56,.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 100%, rgba(38,189,226,.08) 0%, transparent 50%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🌍';
+      position: absolute;
+      font-size: 10rem;
+      opacity: .04;
+      top: -1.5rem;
+      right: -1rem;
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      background: var(--gradient);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s ease infinite;
+      margin-bottom: .75rem;
+    }
+    .hero .tagline {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ─── Badges ────────────────────────────────────────── */
+    .badges {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ─── Section Headings ──────────────────────────────── */
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      letter-spacing: -.02em;
+    }
+    h2 .icon { font-size: 1.3rem; }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 1.5rem 0 .75rem;
+    }
+
+    /* ─── Cards ─────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .card:hover {
+      border-color: rgba(76,159,56,.25);
+      box-shadow: 0 0 30px rgba(76,159,56,.06);
+    }
+
+    /* ─── Tech Stack Grid ───────────────────────────────── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: .75rem;
+      margin-top: .75rem;
+    }
+    .tech-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      transition: transform .2s, border-color .25s;
+    }
+    .tech-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(76,159,56,.3);
+    }
+    .tech-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .tech-item .label { font-size: .82rem; color: var(--text-dim); }
+    .tech-item .name  { font-weight: 600; font-size: .95rem; }
+
+    /* ─── Structure Tree ────────────────────────────────── */
+    .tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      font-family: var(--mono);
+      font-size: .85rem;
+      line-height: 1.9;
+      color: var(--text-dim);
+      overflow-x: auto;
+    }
+    .tree .dir  { color: #26bde2; font-weight: 600; }
+    .tree .file { color: var(--text); }
+    .tree .comment { color: #555b77; }
+
+    /* ─── Feature List ──────────────────────────────────── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: .65rem;
+      margin-top: .75rem;
+    }
+    .feature {
+      display: flex;
+      align-items: start;
+      gap: .65rem;
+      padding: .85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .9rem;
+      transition: border-color .25s;
+    }
+    .feature:hover { border-color: rgba(76,159,56,.25); }
+    .feature .check {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    /* ─── Code Blocks ───────────────────────────────────── */
+    .code-wrap {
+      position: relative;
+      margin: .75rem 0 1.15rem;
+    }
+    .code-wrap .lang-label {
+      position: absolute;
+      top: .55rem;
+      left: 1rem;
+      font-size: .65rem;
+      font-family: var(--mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-dim);
+      opacity: .6;
+    }
+    .code-wrap .copy-btn {
+      position: absolute;
+      top: .5rem;
+      right: .6rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: .72rem;
+      font-family: var(--font);
+      padding: .3rem .65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .code-wrap .copy-btn:hover {
+      background: rgba(255,255,255,.12);
+      color: var(--text);
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.25rem 1.25rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: .82rem;
+      line-height: 1.75;
+      color: #c5c8d8;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: .84em;
+      background: rgba(255,255,255,.06);
+      padding: .15em .4em;
+      border-radius: 5px;
+      color: #a7bfff;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* ─── Steps ─────────────────────────────────────────── */
+    .steps { counter-reset: step; }
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: .05rem;
+      width: 1.8rem; height: 1.8rem;
+      border-radius: 50%;
+      background: rgba(76,159,56,.12);
+      border: 1px solid rgba(76,159,56,.3);
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step p {
+      margin-bottom: .4rem;
+      font-weight: 500;
+    }
+
+    /* ─── API Table ─────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-top: .75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+    thead { background: var(--surface-2); }
+    th {
+      text-align: left;
+      padding: .75rem 1rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    td {
+      padding: .65rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    tr:hover td { background: rgba(255,255,255,.015); }
+    .method {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .2rem .55rem;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .method.get    { background: rgba(38,189,226,.12); color: #26bde2; }
+    .method.post   { background: rgba(76,159,56,.12);  color: #4c9f38; }
+    .method.put    { background: rgba(221,166,58,.12); color: #dda63a; }
+    .method.delete { background: rgba(229,36,59,.12);  color: #e5243b; }
+    .endpoint {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--text);
+    }
+    .auth-yes { color: var(--accent); }
+    .auth-no  { color: var(--text-dim); }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: .85rem;
+    }
+    .footer .label {
+      display: inline-block;
+      background: rgba(76,159,56,.08);
+      border: 1px solid rgba(76,159,56,.2);
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      margin-bottom: .75rem;
+    }
+
+    /* ─── Animations ────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp .5s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in:nth-child(2)  { animation-delay: .06s; }
+    .fade-in:nth-child(3)  { animation-delay: .12s; }
+    .fade-in:nth-child(4)  { animation-delay: .18s; }
+    .fade-in:nth-child(5)  { animation-delay: .24s; }
+    .fade-in:nth-child(6)  { animation-delay: .30s; }
+    .fade-in:nth-child(7)  { animation-delay: .36s; }
+    .fade-in:nth-child(8)  { animation-delay: .42s; }
+    .fade-in:nth-child(9)  { animation-delay: .48s; }
+    .fade-in:nth-child(10) { animation-delay: .54s; }
+
+    /* ─── Responsive ────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero .tagline { font-size: 1rem; }
+      .container { padding: 2rem 1rem 3rem; }
+      h2 { font-size: 1.3rem; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ribbon"></div>
+
+<div class="container">
+
+  <!-- ─── Hero ──────────────────────────────────────── -->
+  <header class="hero fade-in">
+    <h1>UN SDG Events Management App</h1>
+    <p class="tagline">A modern, full-stack web application for managing events related to the United Nations Sustainable Development Goals.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot" style="background:#4c9f38"></span> React</span>
+      <span class="badge"><span class="dot" style="background:#dda63a"></span> Express.js</span>
+      <span class="badge"><span class="dot" style="background:#26bde2"></span> MongoDB</span>
+      <span class="badge"><span class="dot" style="background:#e5243b"></span> JWT Auth</span>
+    </div>
+  </header>
+
+  <!-- ─── About ─────────────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">🌍</span> About</h2>
+    <div class="card">
+      <p>This app allows users to browse the 17 UN SDGs, create and manage SDG-related events, register to attend events, and view event statistics through an interactive dashboard.</p>
+    </div>
+  </section>
+
+  <!-- ─── Tech Stack ────────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">🛠</span> Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon" style="background:rgba(38,189,226,.1)">⚛️</div>
+        <div>
+          <div class="label">Frontend</div>
+          <div class="name">React (Vite)</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon" style="background:rgba(76,159,56,.1)">🟢</div>
+        <div>
+          <div class="label">Backend</div>
+          <div class="name">Node.js + Express</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon" style="background:rgba(221,166,58,.1)">🍃</div>
+        <div>
+          <div class="label">Database</div>
+          <div class="name">MongoDB</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon" style="background:rgba(229,36,59,.1)">🔐</div>
+        <div>
+          <div class="label">Auth</div>
+          <div class="name">JSON Web Tokens</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Project Structure ─────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">📁</span> Project Structure</h2>
+    <div class="tree">
+      <span class="dir">un-sdg-events-app/</span><br>
+      ├── <span class="dir">client/</span> <span class="comment"># React frontend (Vite)</span><br>
+      ├── <span class="dir">server/</span> <span class="comment"># Express.js backend API</span><br>
+      ├── <span class="file">README.md</span><br>
+      └── <span class="file">.gitignore</span>
+    </div>
+  </section>
+
+  <!-- ─── Features ──────────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">🚀</span> Features</h2>
+    <div class="features">
+      <div class="feature"><span class="check">✓</span> Browse all 17 UN Sustainable Development Goals</div>
+      <div class="feature"><span class="check">✓</span> Full CRUD operations for SDG events</div>
+      <div class="feature"><span class="check">✓</span> User authentication (register / login)</div>
+      <div class="feature"><span class="check">✓</span> Event registration &amp; attendee tracking</div>
+      <div class="feature"><span class="check">✓</span> Search &amp; filter by goal, status, or keyword</div>
+      <div class="feature"><span class="check">✓</span> Interactive dashboard with statistics</div>
+      <div class="feature"><span class="check">✓</span> Responsive, mobile-first dark mode design</div>
+      <div class="feature"><span class="check">✓</span> Premium UI with glassmorphism &amp; animations</div>
+    </div>
+  </section>
+
+  <!-- ─── Getting Started ───────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">📦</span> Getting Started</h2>
+
+    <h3>Prerequisites</h3>
+    <div class="card" style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <span>Node.js <code>v18+</code></span>
+      <span>MongoDB</span>
+      <span>npm</span>
+    </div>
+
+    <h3>Installation</h3>
+    <div class="steps">
+
+      <div class="step">
+        <p>Clone the repository</p>
+        <div class="code-wrap">
+          <span class="lang-label">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>git clone https://github.com/RobertGordonUniversity/un-sdg-events-app.git
+cd un-sdg-events-app</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <p>Install backend dependencies</p>
+        <div class="code-wrap">
+          <span class="lang-label">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>cd server
+npm install</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <p>Install frontend dependencies</p>
+        <div class="code-wrap">
+          <span class="lang-label">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>cd ../client
+npm install</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <p>Create <code>server/.env</code></p>
+        <div class="code-wrap">
+          <span class="lang-label">env</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>PORT=5000
+MONGODB_URI=mongodb://localhost:27017/sdgevents
+JWT_SECRET=your-secret-key-here</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <p>Seed the database</p>
+        <div class="code-wrap">
+          <span class="lang-label">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>cd server
+node seeds/seed.js</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <p>Start the app</p>
+        <div class="code-wrap">
+          <span class="lang-label">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code># Terminal 1 — Backend
+cd server && npm run dev
+
+# Terminal 2 — Frontend
+cd client && npm run dev</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── API Endpoints ─────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">📝</span> API Endpoints</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+            <th>Auth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="endpoint">/api/auth/register</td>
+            <td>Register a new user</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="endpoint">/api/auth/login</td>
+            <td>Login</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td class="endpoint">/api/goals</td>
+            <td>Get all 17 SDGs</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td class="endpoint">/api/goals/:number</td>
+            <td>Get single SDG</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td class="endpoint">/api/events</td>
+            <td>Get all events (filterable)</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td class="endpoint">/api/events/:id</td>
+            <td>Get single event</td>
+            <td class="auth-no">No</td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="endpoint">/api/events</td>
+            <td>Create event</td>
+            <td class="auth-yes">Yes ✓</td>
+          </tr>
+          <tr>
+            <td><span class="method put">PUT</span></td>
+            <td class="endpoint">/api/events/:id</td>
+            <td>Update event</td>
+            <td class="auth-yes">Yes ✓</td>
+          </tr>
+          <tr>
+            <td><span class="method delete">DELETE</span></td>
+            <td class="endpoint">/api/events/:id</td>
+            <td>Delete event</td>
+            <td class="auth-yes">Yes ✓</td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="endpoint">/api/events/:id/register</td>
+            <td>Register for event</td>
+            <td class="auth-yes">Yes ✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── School Project ────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">🏫</span> School Project</h2>
+    <div class="card">
+      <p>This project was developed as a school assignment at <strong>Robert Gordon University</strong>. Full AI assistance was permitted.</p>
+    </div>
+  </section>
+
+  <!-- ─── License ───────────────────────────────────── -->
+  <section class="fade-in">
+    <h2><span class="icon">📄</span> License</h2>
+    <div class="card">
+      <p>This project is for educational purposes.</p>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────── -->
+  <footer class="footer fade-in">
+    <div class="label">🌐 United Nations Sustainable Development Goals</div>
+    <p>Built with the MERN Stack &nbsp;·&nbsp; React &nbsp;·&nbsp; Express &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; Node.js</p>
+  </footer>
+
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-wrap').querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
