@@ -47,8 +47,8 @@ un-sdg-events-app/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/RobertGordonUniversity/un-sdg-events-app.git
-cd un-sdg-events-app
+git clone https://github.com/ocdstrafer/full-stack-assessment.git
+cd full-stack-assessment
 ```
 
 2. Install backend dependencies:
